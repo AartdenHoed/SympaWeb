@@ -18,7 +18,7 @@ namespace ConfigMan.ViewModels
 
     public void Fill(string title, string lvl, string msg)
         {
-        this.Tekst = msg;
+        this.Tekst = msg.Replace("<","(").Replace(">", ")");
         this.Level = lvl;
         this.Title = title;
               

@@ -211,7 +211,8 @@ namespace ConfigMan.Controllers {
 
                 string m = "Vendor " + vendor.VendorName + " is aangepast";
                 string l = vendorVM.Message.Info;
-                return RedirectToAction("Index", "Vendors", new { Message = m, MsgLevel = l });
+                vendorVM.Message.Fill(" ", l, m);
+                return RedirectToAction("Index", "Vendors", new { Message = vendorVM.Message.Tekst, MsgLevel = vendorVM.Message.Level });
             }
             else
             {

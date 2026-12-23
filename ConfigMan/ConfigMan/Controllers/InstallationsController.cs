@@ -499,7 +499,7 @@ namespace ConfigMan.Controllers
                             on installation.ComputerID equals computer.ComputerID 
                             where (from i in db.Installations
                                    where i.ComputerID == installation.ComputerID && i.EndDateTime == null 
-                                                    && i.Location != null && i.Location != ""
+                                                    && i.Location != null && i.Location != "" && i.Location != "n/a"
                                    group i by i.Location into grp
                                    where grp.Count() > 1
                                    select grp.Key)

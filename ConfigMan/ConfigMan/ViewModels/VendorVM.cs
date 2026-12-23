@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
 using System.Linq;
 using System.Web;
+using System.Web.Mvc;
 
 namespace ConfigMan.ViewModels
 {
@@ -16,6 +17,7 @@ namespace ConfigMan.ViewModels
         [Required(ErrorMessage = "Vendornaam is een verplicht veld")]
         [DisplayName("Unieke Vendor Naam")]
         [MaxLength(120, ErrorMessage = "Maximaal 120 characters")]
+        [AllowHtml]
         public string VendorName { get; set; }
 
         [Required(ErrorMessage = "Vendorgroup is een verplicht veld")]
